@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRYFON Poster — connected</title><link rel="stylesheet" href="style.css"><meta name="referrer" content="no-referrer"></head>
+<body>
+<header><img src="icon_1024.png" alt=""><h1>GRYFON Poster</h1></header>
+<div id="ok" hidden>
+<h2>TikTok account connected</h2>
+<p>Copy the authorization code below into GRYFON Poster on the store computer:</p>
+<code class="box" id="code"></code>
+<button class="btn" id="copy">Copy code</button>
+<p>State: <code id="state"></code> <span id="stcheck"></span></p>
+<p>The code is single-use and expires in a few minutes.</p>
+</div>
+<div id="err" hidden><h2>Authorization was not completed</h2><p id="errtext"></p><p><a href="index.html">Try again</a></p></div>
+<footer><a href="index.html">Home</a><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></footer>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  var code=q.get('code'),state=q.get('state')||'',err=q.get('error');
+  if(code){
+    document.getElementById('ok').hidden=false;
+    document.getElementById('code').textContent=code;
+    document.getElementById('state').textContent=state;
+    var saved=null;try{saved=sessionStorage.getItem('gp_state')}catch(e){}
+    document.getElementById('stcheck').textContent=saved?(saved===state?'✓ matches':'⚠ does not match'):'';
+    document.getElementById('copy').onclick=function(){navigator.clipboard.writeText(code);this.textContent='Copied'};
+  }else{
+    document.getElementById('err').hidden=false;
+    document.getElementById('errtext').textContent=(err||'No authorization code received.')+' '+(q.get('error_description')||'');
+  }
+  history.replaceState(null,'',location.pathname);
+})();
+</script>
+</body></html>

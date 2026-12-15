@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRYFON Poster</title><link rel="stylesheet" href="style.css"><link rel="icon" href="icon_1024.png"></head>
+<body>
+<header><img src="icon_1024.png" alt="GRYFON Poster"><h1>GRYFON Poster</h1></header>
+<p>GRYFON Poster is an internal tool of <a href="https://gryfon.com.ua">GRYFON</a>, a Ukrainian online clothing store.
+It uploads the store's own short product videos to the store's own TikTok account <b>as drafts</b>.</p>
+<h2>How it works</h2>
+<ol>
+<li>The store owner clicks <b>Connect TikTok</b> and signs in with TikTok.</li>
+<li>TikTok asks for permission to read basic profile info and to upload videos to the account's drafts.</li>
+<li>GRYFON Poster uploads prepared product videos to the TikTok inbox (drafts). Nothing is published automatically.</li>
+<li>The owner opens the TikTok app, adds sound and caption, and publishes the video manually.</li>
+</ol>
+<p>Only the store's own account is connected. GRYFON Poster does not post to other people's accounts, does not read followers, messages or comments, and does not sell or share any data.</p>
+<p><a class="btn" id="connect" href="#">Connect TikTok</a></p>
+<footer><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><span>© 2026 GRYFON</span></footer>
+<script>
+(function(){
+  var a=new Uint8Array(16);crypto.getRandomValues(a);
+  var state=Array.from(a,function(b){return b.toString(16).padStart(2,'0')}).join('');
+  try{sessionStorage.setItem('gp_state',state)}catch(e){}
+  var p=new URLSearchParams({client_key:'awgdntkqyzrgh2n1',scope:'user.info.basic,video.upload',response_type:'code',
+    redirect_uri:'https://seriyozerov11-create.github.io/gryfon-poster/callback.html',state:state});
+  document.getElementById('connect').href='https://www.tiktok.com/v2/auth/authorize/?'+p.toString();
+})();
+</script>
+</body></html>
