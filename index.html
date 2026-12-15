@@ -20,7 +20,8 @@ It uploads the store's own short product videos to the store's own TikTok accoun
   var a=new Uint8Array(16);crypto.getRandomValues(a);
   var state=Array.from(a,function(b){return b.toString(16).padStart(2,'0')}).join('');
   try{sessionStorage.setItem('gp_state',state)}catch(e){}
-  var p=new URLSearchParams({client_key:'awgdntkqyzrgh2n1',scope:'user.info.basic,video.upload',response_type:'code',
+  var ck=(new URLSearchParams(location.search).get('mode')==='sandbox')?'sbawfzja5zrixdcaw5':'awgdntkqyzrgh2n1';
+  var p=new URLSearchParams({client_key:ck,scope:'user.info.basic,video.upload',response_type:'code',
     redirect_uri:'https://seriyozerov11-create.github.io/gryfon-poster/callback.html',state:state});
   document.getElementById('connect').href='https://www.tiktok.com/v2/auth/authorize/?'+p.toString();
 })();
